@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="day">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SuperPrime — Frescor que Você Sente</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Noise/grain premium overlay -->
+  <div class="noise-overlay"></div>
+
+  <!-- Custom cursor -->
+  <div class="cursor-orb" id="cursorOrb"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- Aurora living background -->
+  <div class="aurora-bg" id="auroraBg">
+    <div class="aurora-blob a1"></div>
+    <div class="aurora-blob a2"></div>
+    <div class="aurora-blob a3"></div>
+    <div class="aurora-blob a4"></div>
+  </div>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="nav-logo">
+        <span class="logo-icon">🛒</span>
+        <span>Super<span class="logo-prime">Prime</span></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#categorias" class="nav-link mag-el">Categorias</a></li>
+        <li><a href="#ofertas" class="nav-link mag-el">Ofertas</a></li>
+        <li><a href="#porque" class="nav-link mag-el">Diferenciais</a></li>
+        <li><a href="#historia" class="nav-link mag-el">Nossa História</a></li>
+        <li><a href="#contato" class="nav-link mag-el">Contato</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="btn-nav mag-el" onclick="scrollSmooth('#ofertas')">Ver Ofertas</button>
+        <button class="hamburger mag-el" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <ul>
+        <li><a href="#categorias">Categorias</a></li>
+        <li><a href="#ofertas">Ofertas</a></li>
+        <li><a href="#porque">Diferenciais</a></li>
+        <li><a href="#historia">Nossa História</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero" id="hero">
+    <div class="blob-wrap" aria-hidden="true">
+      <div class="morphing-blob"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge reveal-fade" style="--d:0s">
+        <span class="badge-pulse"></span>
+        <span id="badgeText"></span>
+      </div>
+      <h1 class="hero-title">
+        <span class="reveal-line" style="--d:0.05s">Frescor que você</span>
+        <span class="reveal-line accent-line" style="--d:0.15s">sente,</span>
+        <span class="reveal-line" style="--d:0.25s">qualidade que você</span>
+        <span class="reveal-line accent-line" style="--d:0.35s">confia.</span>
+      </h1>
+      <p class="hero-sub reveal-fade" style="--d:0.45s">
+        O supermercado que respira junto com você. Produtos frescos,
+        preços honestos e uma experiência que transforma sua ida às compras.
+      </p>
+      <div class="hero-ctas reveal-fade" style="--d:0.55s">
+        <button class="btn-primary mag-el" onclick="scrollSmooth('#ofertas')">
+          <span>Explorar Ofertas</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+        <button class="btn-ghost mag-el" onclick="scrollSmooth('#categorias')">Ver Categorias</button>
+      </div>
+      <div class="hero-tags reveal-fade" style="--d:0.65s">
+        <span class="htag">🥩 Carnes Frescas</span>
+        <span class="htag">🥑 Orgânicos</span>
+        <span class="htag">🎯 Ofertas do Dia</span>
+        <span class="htag">🚚 Entrega Grátis</span>
+      </div>
+    </div>
+    <div class="hero-visual reveal-fade" style="--d:0.3s">
+      <div class="hero-card mag-el" id="heroCard">
+        <div class="hcard-inner">
+          <div class="hcard-glow"></div>
+          <span class="hcard-badge">⚡ OFERTA RELÂMPAGO</span>
+          <span class="hcard-emoji">🛒</span>
+          <h3>Cesta Básica Premium</h3>
+          <div class="hcard-prices">
+            <span class="price-old">R$ 189,90</span>
+            <span class="price-new">R$ 129,90</span>
+          </div>
+          <span class="hcard-tag">-32% OFF</span>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-hint" aria-hidden="true">
+      <div class="scroll-line-anim"></div>
+      <span>Role para descobrir</span>
+    </div>
+  </section>
+
+  <!-- ===================== STATS ===================== -->
+  <div class="stats-band">
+    <div class="stats-inner">
+      <div class="stat reveal-fade" style="--d:0s">
+        <span class="stat-n" data-target="12000">0</span><span class="stat-suf">+</span>
+        <span class="stat-l">Produtos Frescos</span>
+      </div>
+      <div class="stat-sep"></div>
+      <div class="stat reveal-fade" style="--d:0.1s">
+        <span class="stat-n" data-target="98">0</span><span class="stat-suf">%</span>
+        <span class="stat-l">Clientes Satisfeitos</span>
+      </div>
+      <div class="stat-sep"></div>
+      <div class="stat reveal-fade" style="--d:0.2s">
+        <span class="stat-n" data-target="15">0</span><span class="stat-suf"> anos</span>
+        <span class="stat-l">De Experiência</span>
+      </div>
+      <div class="stat-sep"></div>
+      <div class="stat reveal-fade" style="--d:0.3s">
+        <span class="stat-n" data-target="47">0</span><span class="stat-suf"> unidades</span>
+        <span class="stat-l">Em todo o Brasil</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== CATEGORIES ===================== -->
+  <section class="categories" id="categorias">
+    <div class="sec-header reveal-fade">
+      <span class="sec-label">CATEGORIAS</span>
+      <h2 class="sec-title">Explore Nosso <span class="accent">Universo</span></h2>
+      <p class="sec-desc">De orgânicos a importados, temos tudo que sua família precisa.</p>
+    </div>
+    <div class="cat-scroll" id="catScroll">
+      <div class="cat-track">
+        <div class="cat-card tilt-card reveal-fade" style="--d:0.0s">
+          <div class="cat-inner"><div class="cat-glow" style="--gc:#4CAF50"></div><span class="cat-ico">🍎</span><h3>Frutas & Legumes</h3><p>Colhidos hoje</p><span class="cat-cnt">340+ itens</span><span class="cat-arr">→</span></div>
+        </div>
+        <div class="cat-card tilt-card reveal-fade" style="--d:0.05s">
+          <div class="cat-inner"><div class="cat-glow" style="--gc:#f44336"></div><span class="cat-ico">🥩</span><h3>Carnes & Aves</h3><p>Açougue premium</p><span class="cat-cnt">180+ cortes</span><span class="cat-arr">→</span></div>
+        </div>
+        <div class="cat-card tilt-card reveal-fade" style="--d:0.1s">
+          <div class="cat-inner"><div class="cat-glow" style="--gc:#FF9800"></div><span class="cat-ico">🥖</span><h3>Padaria & Café</h3><p>Forno 24 horas</p><span class="cat-cnt">90+ produtos</span><span class="cat-arr">→</span></div>
+        </div>
+        <div class="cat-card tilt-card reveal-fade" style="--d:0.15s">
+          <div class="cat-inner"><div class="cat-glow" style="--gc:#2196F3"></div><span class="cat-ico">🥛</span><h3>Laticínios</h3><p>Frescos todo dia</p><span class="cat-cnt">120+ produtos</span><span class="cat-arr">→</span></div>
+        </div>
+        <div class="cat-card tilt-card reveal-fade" style="--d:0.2s">
+          <div class="cat-inner"><div class="cat-glow" style="--gc:#9C27B0"></div><span class="cat-ico">🍷</span><h3>Bebidas & Vinhos</h3><p>Sommelier online</p><span class="cat-cnt">500+ rótulos</span><span class="cat-arr">→</span></div>
+        </div>
+        <div class="cat-card tilt-card reveal-fade" style="--d:0.25s">
+          <div class="cat-inner"><div class="cat-glow" style="--gc:#8BC34A"></div><span class="cat-ico">🌿</span><h3>Orgânicos</h3><p>Certificados IBD</p><span class="cat-cnt">200+ itens</span><span class="cat-arr">→</span></div>
+        </div>
+        <div class="cat-card tilt-card reveal-fade" style="--d:0.3s">
+          <div class="cat-inner"><div class="cat-glow" style="--gc:#00BCD4"></div><span class="cat-ico">🐟</span><h3>Pescados</h3><p>Mar para sua mesa</p><span class="cat-cnt">80+ espécies</span><span class="cat-arr">→</span></div>
+        </div>
+        <div class="cat-card tilt-card reveal-fade" style="--d:0.35s">
+          <div class="cat-inner"><div class="cat-glow" style="--gc:#FFD700"></div><span class="cat-ico">🌍</span><h3>Importados</h3><p>Do mundo para você</p><span class="cat-cnt">400+ produtos</span><span class="cat-arr">→</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== OFFERS ===================== -->
+  <section class="offers" id="ofertas">
+    <div class="sec-header reveal-fade">
+      <span class="sec-label">OFERTAS IMPERDÍVEIS</span>
+      <h2 class="sec-title">Só até <span class="accent">meia-noite</span></h2>
+    </div>
+    <div class="countdown reveal-fade" style="--d:0.1s">
+      <div class="cd-block"><span id="cdH">00</span><label>horas</label></div>
+      <span class="cd-sep">:</span>
+      <div class="cd-block"><span id="cdM">00</span><label>min</label></div>
+      <span class="cd-sep">:</span>
+      <div class="cd-block"><span id="cdS">00</span><label>seg</label></div>
+    </div>
+    <div class="offers-grid">
+      <div class="offer-card tilt-card reveal-fade" style="--d:0s">
+        <span class="ob hot">🔥 -40%</span>
+        <span class="oico">🥩</span>
+        <div class="oinfo"><span class="ocat">Carnes</span><h3>Picanha Prime Angus</h3><div class="oprices"><s>R$ 89,90/kg</s><strong>R$ 53,90/kg</strong></div></div>
+        <button class="btn-add mag-el">Adicionar ao Carrinho</button>
+      </div>
+      <div class="offer-card tilt-card reveal-fade" style="--d:0.08s">
+        <span class="ob fresh">✨ NOVO</span>
+        <span class="oico">🍓</span>
+        <div class="oinfo"><span class="ocat">Frutas</span><h3>Morango Orgânico 500g</h3><div class="oprices"><s>R$ 18,90</s><strong>R$ 12,90</strong></div></div>
+        <button class="btn-add mag-el">Adicionar ao Carrinho</button>
+      </div>
+      <div class="offer-card tilt-card offer-feat reveal-fade" style="--d:0.16s">
+        <span class="ob star">⭐ DESTAQUE</span>
+        <span class="oico big">🧀</span>
+        <div class="oinfo"><span class="ocat">Laticínios</span><h3>Kit Queijos Importados</h3><p>Brie, Gouda, Gruyère e mais</p><div class="oprices"><s>R$ 129,90</s><strong>R$ 89,90</strong></div></div>
+        <button class="btn-add feat mag-el">Garantir Agora ✨</button>
+      </div>
+      <div class="offer-card tilt-card reveal-fade" style="--d:0.24s">
+        <span class="ob sale">🏷️ -25%</span>
+        <span class="oico">🍷</span>
+        <div class="oinfo"><span class="ocat">Vinhos</span><h3>Vinho Tinto Premium 750ml</h3><div class="oprices"><s>R$ 79,90</s><strong>R$ 59,90</strong></div></div>
+        <button class="btn-add mag-el">Adicionar ao Carrinho</button>
+      </div>
+      <div class="offer-card tilt-card reveal-fade" style="--d:0.32s">
+        <span class="ob hot">🔥 -35%</span>
+        <span class="oico">🫒</span>
+        <div class="oinfo"><span class="ocat">Importados</span><h3>Azeite Português Extra Virgem</h3><div class="oprices"><s>R$ 45,90</s><strong>R$ 29,90</strong></div></div>
+        <button class="btn-add mag-el">Adicionar ao Carrinho</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== BENTO GRID — WHY SUPERPRIME ===================== -->
+  <section class="porque" id="porque">
+    <div class="sec-header reveal-fade">
+      <span class="sec-label">POR QUE SUPERPRIME</span>
+      <h2 class="sec-title">Um mercado feito <span class="accent">diferente</span></h2>
+    </div>
+    <div class="bento-grid">
+      <div class="bcard blarge tilt-card reveal-fade" style="--d:0s">
+        <span class="bico">🚀</span>
+        <h3>Entrega Expressa</h3>
+        <p>Seu pedido em até 30 minutos com rastreamento em tempo real e frota elétrica.</p>
+        <div class="delivery-anim">
+          <span class="dtruck">🛵</span>
+          <div class="droute"></div>
+          <span class="ddest">📍</span>
+        </div>
+      </div>
+      <div class="bcard bmed tilt-card reveal-fade" style="--d:0.08s">
+        <span class="bico">🌿</span>
+        <h3>100% Orgânicos</h3>
+        <p>Linha certificada IBD direto dos produtores rurais parceiros. Sem agrotóxicos, sem mistérios.</p>
+      </div>
+      <div class="bcard bsm tilt-card reveal-fade" style="--d:0.16s">
+        <span class="bnum">4.9</span>
+        <span class="bstars">⭐⭐⭐⭐⭐</span>
+        <span class="bsubt">Avaliação média</span>
+      </div>
+      <div class="bcard bmed tilt-card reveal-fade" style="--d:0.24s">
+        <span class="bico">🔒</span>
+        <h3>Pagamento Seguro</h3>
+        <p>Pix, cartão, vale-alimentação e refeição. Criptografia de ponta a ponta em todas as transações.</p>
+      </div>
+      <div class="bcard bsm baccent tilt-card reveal-fade" style="--d:0.32s">
+        <span class="bico">♻️</span>
+        <h3>Zero Desperdício</h3>
+        <p>Programa premiado de sustentabilidade e economia circular.</p>
+      </div>
+      <div class="bcard bwide tilt-card reveal-fade" style="--d:0.4s">
+        <span class="bico">👨‍🍳</span>
+        <h3>Chefs Parceiros</h3>
+        <p>Receitas exclusivas de 15 chefs renomados disponíveis em cada produto da cesta gourmet SuperPrime.</p>
+        <div class="chefs">
+          <span>👨‍🍳</span><span>👩‍🍳</span><span>🧑‍🍳</span><span class="cplus">+12</span>
+        </div>
+      </div>
+      <div class="bcard bsm tilt-card reveal-fade" style="--d:0.48s">
+        <span class="bico">📱</span>
+        <h3>App SuperPrime</h3>
+        <p>Compre em 3 cliques. Disponível para iOS e Android.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CINEMA SLIDER — FAZENDA À MESA ===================== -->
+  <section class="historia" id="historia">
+    <div class="historia-wrap">
+      <div class="sec-header reveal-fade">
+        <span class="sec-label">NOSSA JORNADA</span>
+        <h2 class="sec-title">Da <span class="accent">fazenda</span> à sua mesa</h2>
+      </div>
+      <div class="cinema-wrap reveal-fade" style="--d:0.2s">
+        <div class="cinema-track" id="cinemaTrack">
+          <div class="cslide"><div class="cslide-inner"><span class="cstep">01</span><span class="cico">🌱</span><h3>Plantio com Propósito</h3><p>Trabalhamos com mais de 200 agricultores familiares que cultivam com amor, sem agrotóxicos e com respeito total à natureza.</p></div></div>
+          <div class="cslide"><div class="cslide-inner"><span class="cstep">02</span><span class="cico">🌾</span><h3>Colheita no Momento Certo</h3><p>Nossa equipe de agrônomos acompanha cada colheita para garantir o ponto ideal de frescor e nutrição de cada alimento.</p></div></div>
+          <div class="cslide"><div class="cslide-inner"><span class="cstep">03</span><span class="cico">🏭</span><h3>Processamento Controlado</h3><p>Cadeia fria monitorada 24h com sensores IoT que garantem temperatura e umidade ideais do campo ao centro de distribuição.</p></div></div>
+          <div class="cslide"><div class="cslide-inner"><span class="cstep">04</span><span class="cico">🚛</span><h3>Logística Inteligente</h3><p>Frota 100% elétrica e rastreada em tempo real. Entregamos com eficiência e zero emissão de CO₂ para o meio ambiente.</p></div></div>
+          <div class="cslide"><div class="cslide-inner"><span class="cstep">05</span><span class="cico">🏪</span><h3>Na Sua SuperPrime</h3><p>Produtos expostos em temperatura ideal com reposição a cada 2 horas. Se não for fresco, não fica na prateleira.</p></div></div>
+          <div class="cslide"><div class="cslide-inner"><span class="cstep">06</span><span class="cico">🍽️</span><h3>Na Sua Mesa</h3><p>Do campo direto ao seu prato. Cada refeição conta a história de quem cultivou com carinho para a sua família.</p></div></div>
+        </div>
+        <div class="cinema-bar"><div class="cinema-fill" id="cinemaFill"></div></div>
+        <div class="cinema-dots" id="cinemaDots"></div>
+        <div class="cinema-nav">
+          <button class="cnav-btn mag-el" id="cPrev">←</button>
+          <button class="cnav-btn mag-el" id="cNext">→</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TESTIMONIALS ===================== -->
+  <section class="depos" id="depoimentos">
+    <div class="sec-header reveal-fade">
+      <span class="sec-label">DEPOIMENTOS</span>
+      <h2 class="sec-title">O que nossos <span class="accent">clientes</span> dizem</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="tcard tilt-card reveal-fade" style="--d:0s">
+        <div class="tstars">⭐⭐⭐⭐⭐</div>
+        <p>"A qualidade é incomparável. Desde que comecei a comprar no SuperPrime, não consigo mais voltar para outros supermercados."</p>
+        <div class="tauthor"><div class="tav" style="--ac:#00C853">AM</div><div><strong>Ana Martins</strong><span>Cliente há 3 anos</span></div></div>
+      </div>
+      <div class="tcard tilt-card reveal-fade" style="--d:0.1s">
+        <div class="tstars">⭐⭐⭐⭐⭐</div>
+        <p>"A entrega expressa é real! Fiz o pedido às 11h e já estava na porta às 11h28. Logística impressionante!"</p>
+        <div class="tauthor"><div class="tav" style="--ac:#2979FF">CS</div><div><strong>Carlos Silva</strong><span>Cliente há 1 ano</span></div></div>
+      </div>
+      <div class="tcard tilt-card reveal-fade" style="--d:0.2s">
+        <div class="tstars">⭐⭐⭐⭐⭐</div>
+        <p>"Os orgânicos são de outra qualidade. Minhas filhas adoram as frutas e eu fico tranquila sabendo de onde vem cada produto."</p>
+        <div class="tauthor"><div class="tav" style="--ac:#FF6D00">RO</div><div><strong>Renata Oliveira</strong><span>Cliente há 2 anos</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== NEWSLETTER ===================== -->
+  <section class="newsletter" id="contato">
+    <div class="nl-inner reveal-fade">
+      <span class="nl-ico">📬</span>
+      <h2>Ofertas exclusivas <span class="accent">direto pra você</span></h2>
+      <p>Cadastre-se e receba promoções exclusivas, receitas de chefs e novidades antes de todo mundo.</p>
+      <form class="nl-form" id="nlForm">
+        <div class="nl-row">
+          <input type="email" placeholder="Seu melhor e-mail" required>
+          <button type="submit" class="btn-primary mag-el">Quero Ofertas ✨</button>
+        </div>
+        <span class="nl-disc">Sem spam. Cancele quando quiser.</span>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="ft-top">
+      <div class="ft-brand">
+        <div class="ft-logo">🛒 Super<span class="logo-prime">Prime</span></div>
+        <p>Frescor que você sente, qualidade que você confia. O supermercado que respira junto com você.</p>
+        <div class="ft-social">
+          <a href="#" class="soc mag-el">📘</a>
+          <a href="#" class="soc mag-el">📸</a>
+          <a href="#" class="soc mag-el">▶️</a>
+          <a href="#" class="soc mag-el">🐦</a>
+        </div>
+      </div>
+      <div class="ft-links">
+        <div class="ft-col"><h4>Comprar</h4><ul><li><a href="#">Todas as Categorias</a></li><li><a href="#">Ofertas do Dia</a></li><li><a href="#">Orgânicos</a></li><li><a href="#">Importados</a></li><li><a href="#">Cesta Gourmet</a></li></ul></div>
+        <div class="ft-col"><h4>Empresa</h4><ul><li><a href="#">Sobre Nós</a></li><li><a href="#">Lojas</a></li><li><a href="#">Carreiras</a></li><li><a href="#">Imprensa</a></li><li><a href="#">Sustentabilidade</a></li></ul></div>
+        <div class="ft-col"><h4>Ajuda</h4><ul><li><a href="#">Central de Ajuda</a></li><li><a href="#">Meus Pedidos</a></li><li><a href="#">Trocas</a></li><li><a href="#">Fale Conosco</a></li><li><a href="#">Privacidade</a></li></ul></div>
+      </div>
+    </div>
+    <div class="ft-bottom">
+      <span>© 2026 SuperPrime. Todos os direitos reservados.</span>
+      <span>Feito com 💚 para o Brasil</span>
+    </div>
+  </footer>
+
+  <!-- Particle burst container -->
+  <div id="particles" style="position:fixed;inset:0;pointer-events:none;z-index:9998;overflow:hidden"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
